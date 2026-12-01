@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vietnamese-e-wallet-support-rag"
+version = "0.1.0"
+description = "Vietnamese e-wallet support retrieval and citation-backed question answering"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "pydantic>=2.10,<3",
+    "python-dotenv>=1.0,<2",
+    "uvicorn>=0.34,<1",
+]
+
+[project.optional-dependencies]
+semantic = [
+    "huggingface-hub>=0.28,<3",
+    "numpy>=1.26,<3",
+    "onnxruntime>=1.20,<2",
+    "qdrant-client>=1.13,<2",
+    "tokenizers>=0.21,<1",
+]
+gemini = ["google-genai>=2.0,<4"]
+dev = ["httpx>=0.28,<1", "pytest>=8,<10"]
+
+[tool.setuptools.packages.find]
+include = ["wallet_rag*"]
+
+[tool.setuptools.package-data]
+wallet_rag = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
